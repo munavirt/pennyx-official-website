@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-XJQuzvpZ.js";var t=e();function n({children:e,className:n=``}){return(0,t.jsx)(`div`,{"data-reveal-frame":!0,className:`mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 ${n}`,children:e})}export{n as t};

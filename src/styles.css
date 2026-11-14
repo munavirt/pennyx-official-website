@@ -1,0 +1,628 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Self-hosted fonts (SIL Open Font License), latin + latin-ext (for ₹) subsets */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Exomaze design system.
+ * Light is the primary theme: white-first, deep green ink, #2E9E6B brand green.
+ * Dark is designed separately (deep green-black surfaces), not an inversion.
+ *
+ * Contrast rules (WCAG 2.2 AA):
+ *  - --primary (#2E9E6B) is for fills, icons, rules and large display text only (3.4:1 on white).
+ *  - Text, links and button surfaces use --primary-strong / --primary-text (>= 4.5:1).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-strong-hover: var(--primary-strong-hover);
+  --color-primary-text: var(--primary-text);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-border: var(--ink-border);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+}
+
+:root {
+  --radius: 1rem;
+  --background: #FFFFFF;
+  --foreground: #14251E;
+  --surface: #F4F7F5;
+  --card: #FFFFFF;
+  --card-foreground: #14251E;
+  --popover: #FFFFFF;
+  --popover-foreground: #14251E;
+  --primary: #2E9E6B;
+  --primary-hover: #278A5D;
+  --primary-strong: #1D7A50;
+  --primary-strong-hover: #166240;
+  --primary-text: #1D7A50;
+  --primary-foreground: #FFFFFF;
+  --route-track: #DCE5DF;
+  --secondary: #F4F7F5;
+  --secondary-foreground: #14251E;
+  --muted: #F4F7F5;
+  --muted-foreground: #5B6B63;
+  --accent: #2E9E6B;
+  --accent-foreground: #FFFFFF;
+  --accent-soft: #EAF4EE;
+  --destructive: #B42318;
+  --destructive-foreground: #FFFFFF;
+  --warning: #8A5A00;
+  --warning-soft: #FBF3E2;
+  --border: #E1E8E3;
+  --input: #CFD9D3;
+  --ring: #1D7A50;
+  --ink: #14251E;
+  --ink-foreground: #F1F6F3;
+  --ink-muted: #A9BDB2;
+  --ink-border: rgba(255, 255, 255, 0.12);
+
+  /* Isometric illustration palette (CityScene, Vignettes, brand scenes) */
+  --ic-line: #2C3A33;
+  --ic-paper-top: #EEF2EF;
+  --ic-paper-left: #FFFFFF;
+  --ic-paper-right: #E0E7E2;
+  --ic-road-top: #E6ECE8;
+  --ic-road-left: #D7E0DA;
+  --ic-road-right: #CCD6D0;
+  --ic-plot-top: #F8FAF9;
+  --ic-plot-left: #ECF1EE;
+  --ic-plot-right: #E1E8E4;
+  --ic-accent-top: #5CC394;
+  --ic-accent-left: #3DAE7B;
+  --ic-accent-right: #2E9E6B;
+  --ic-soft-top: #EAF4EE;
+  --ic-soft-left: #D8ECE0;
+  --ic-soft-right: #C8E3D3;
+  --ic-ink-top: #24332C;
+  --ic-ink-left: #1A2721;
+  --ic-ink-right: #121D18;
+  --ic-up: #2E9E6B;
+  --ic-down: #C2453D;
+  --ic-glow: #3DB57F;
+
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0B1310;
+  --foreground: #E9F1EC;
+  --surface: #101B16;
+  --card: #13201A;
+  --card-foreground: #E9F1EC;
+  --popover: #13201A;
+  --popover-foreground: #E9F1EC;
+  --primary: #3DB57F;
+  --primary-hover: #52C38F;
+  --primary-strong: #45BC86;
+  --primary-strong-hover: #5ACB97;
+  --primary-text: #62CF9C;
+  --primary-foreground: #04130B;
+  --route-track: #22332B;
+  --secondary: #172720;
+  --secondary-foreground: #E9F1EC;
+  --muted: #172720;
+  --muted-foreground: #9AAEA3;
+  --accent: #3DB57F;
+  --accent-foreground: #04130B;
+  --accent-soft: #11271C;
+  --destructive: #F2877D;
+  --destructive-foreground: #1A0503;
+  --warning: #E9B65C;
+  --warning-soft: #2A2112;
+  --border: #213229;
+  --input: #2C4036;
+  --ring: #62CF9C;
+  --ink: #0F1E17;
+  --ink-foreground: #E9F1EC;
+  --ink-muted: #9AAEA3;
+  --ink-border: rgba(255, 255, 255, 0.1);
+
+
+  --ic-line: oklch(0.74 0.04 165);
+  --ic-paper-top: oklch(0.35 0.025 165);
+  --ic-paper-left: oklch(0.28 0.022 165);
+  --ic-paper-right: oklch(0.235 0.02 165);
+  --ic-road-top: oklch(0.31 0.025 165);
+  --ic-road-left: oklch(0.255 0.022 165);
+  --ic-road-right: oklch(0.225 0.02 165);
+  --ic-plot-top: oklch(0.25 0.018 165);
+  --ic-plot-left: oklch(0.225 0.016 165);
+  --ic-plot-right: oklch(0.205 0.015 165);
+  --ic-accent-top: oklch(0.8 0.12 158);
+  --ic-accent-left: oklch(0.72 0.13 158);
+  --ic-accent-right: #2E9E6B;
+  --ic-soft-top: oklch(0.42 0.06 158);
+  --ic-soft-left: oklch(0.36 0.055 158);
+  --ic-soft-right: oklch(0.31 0.05 158);
+  --ic-ink-top: oklch(0.17 0.02 165);
+  --ic-ink-left: oklch(0.135 0.018 165);
+  --ic-ink-right: oklch(0.11 0.015 165);
+  --ic-up: oklch(0.78 0.14 158);
+  --ic-down: oklch(0.72 0.17 25);
+  --ic-glow: #3DB57F;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+/* Fine connector lines used across sections */
+@utility hairline {
+  background: linear-gradient(90deg,
+      transparent,
+      var(--color-border) 20%,
+      var(--color-border) 80%,
+      transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Band edges: section background changes fade over a gradient instead of a flat line */
+.band-fade-top {
+  background: linear-gradient(to bottom, var(--background), transparent);
+}
+
+.band-fade-bottom {
+  background: linear-gradient(to top, var(--background), transparent);
+}
+
+/* Route: one thin line through the whole page (see components/route) */
+.route-node {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.route-node.is-armed {
+  background-color: var(--background);
+  border-color: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  transform: scale(0.7);
+}
+
+/* Heading reveal masks keep descenders visible */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+/* ---------- Isometric illustration motion ---------- */
+@keyframes ic-bob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ic-fade {
+
+  0%,
+  42% {
+    opacity: 1;
+  }
+
+  50%,
+  92% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ic-pulse {
+
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes ic-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(var(--ic-dist, -100px));
+  }
+}
+
+@keyframes ic-grow {
+
+  0%,
+  100% {
+    transform: scaleY(0.78);
+  }
+
+  50% {
+    transform: scaleY(1.08);
+  }
+}
+
+.ic-bob {
+  animation: ic-bob 4.2s ease-in-out infinite;
+}
+
+.ic-bob-slow {
+  animation: ic-bob 5.6s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.ic-swap-a {
+  animation: ic-fade 8s ease-in-out infinite;
+}
+
+.ic-swap-b {
+  animation: ic-fade 8s ease-in-out infinite;
+  animation-delay: -4s;
+}
+
+.ic-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ic-pulse 2.4s ease-in-out infinite;
+}
+
+.ic-scroll {
+  animation: ic-scroll 16s linear infinite;
+}
+
+.ic-candle {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ic-grow 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ic-bob,
+  .ic-bob-slow,
+  .ic-swap-a,
+  .ic-pulse,
+  .ic-scroll,
+  .ic-candle {
+    animation: none !important;
+  }
+
+  .ic-swap-b {
+    display: none;
+  }
+}
+
+/* ---------- Platform panel states ---------- */
+.pp-state .pp-status-row {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.pp-state[data-active="true"] .pp-status-row,
+.pp-state[data-static="true"] .pp-status-row {
+  opacity: 1;
+  transform: none;
+}
+
+/* Float animations for hero isometric elements */
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+}
+
+@keyframes heroFloatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(7px) rotate(-0.5deg);
+  }
+}
+
+@keyframes doodlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloat 5s ease-in-out infinite;
+}
+
+.animate-hero-float-reverse {
+  animation: heroFloatReverse 6s ease-in-out infinite;
+}
+
+.animate-doodle-pulse {
+  animation: doodlePulse 3s ease-in-out infinite;
+}
+
+/* Warm ivory paper grain texture */
+.paper-texture {
+  background-color: #FAF8F5;
+  background-image: radial-gradient(#E8E4DC 0.75px, transparent 0.75px), radial-gradient(#E8E4DC 0.75px, #FAF8F5 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+.dark .paper-texture {
+  background-color: #15151D;
+  background-image: radial-gradient(#252530 0.75px, transparent 0.75px), radial-gradient(#252530 0.75px, #15151D 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+/* ---------- Type scale (Space Grotesk display, Inter body, Instrument Serif accents) ---------- */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 1.55rem + 3.9vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.875rem, 1.35rem + 2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+@utility type-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+}
+
+@utility type-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Instrument Serif: used sparingly for one emphasised phrase per heading */
+@utility type-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Motion helpers ---------- */
+/* The theme script adds .motion-ok before paint (only when motion is allowed), so the
+   pre-rendered hero can start hidden without a flash. .hero-ready is a safety net. */
+html.motion-ok [data-hero-anim] {
+  opacity: 0;
+}
+
+html.hero-ready [data-hero-anim] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Continuous illustration loops pause while off-screen or inside a "still" container */
+[data-paused] *,
+[data-paused] {
+  animation-play-state: paused !important;
+}
+
+/* Long-form reading (guides, legal) */
+.prose-exomaze {
+  color: var(--color-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose-exomaze > * + *,
+.prose-exomaze section > * + * {
+  margin-top: 1.1em;
+}
+
+.prose-exomaze h2 + * {
+  margin-top: 0.7em;
+}
+
+.prose-exomaze h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: 2.4em;
+  scroll-margin-top: 6rem;
+}
+
+.prose-exomaze ul {
+  list-style: none;
+  padding: 0;
+}
+
+.prose-exomaze ul > li {
+  position: relative;
+  padding-left: 1.5em;
+}
+
+.prose-exomaze ul > li + li {
+  margin-top: 0.6em;
+}
+
+.prose-exomaze ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.72em;
+  width: 0.55em;
+  height: 1.5px;
+  background: var(--color-primary);
+}
+
+.prose-exomaze a {
+  color: var(--color-primary-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
