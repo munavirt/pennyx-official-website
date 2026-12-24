@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-XJQuzvpZ.js";import{t}from"./ProductFlow-DeWqckXW.js";var n=e();function r(){return(0,n.jsx)(t,{kind:`sell`})}export{r as default};
