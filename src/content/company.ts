@@ -5,7 +5,7 @@
 export const COMPANY = {
   legalName: "PENNYBLACK LABS PRIVATE LIMITED",
   shortName: "Penny Black Labs",
-  product: "Exomaze",
+  product: "PennyX",
   incorporated: "18 April 2023",
   incorporatedIso: "2023-04-18",
   cin: "U62099KL2023PTC080938",
@@ -24,11 +24,11 @@ export const COMPANY = {
   },
 } as const;
 
-export const RELATIONSHIP = `Exomaze is a product of ${COMPANY.legalName}.`;
+export const RELATIONSHIP = `PennyX is a product of ${COMPANY.legalName}.`;
 
 /** One-line product description used in the footer and metadata. */
 export const PRODUCT_LINE =
-  "Exomaze is a platform for buying and selling USDT in India, now under construction.";
+  "PennyX is a platform for buying and selling USDT in India, now under construction.";
 
 /** Official contact details supplied by the project owner (November 2026). */
 export const CONTACT = {

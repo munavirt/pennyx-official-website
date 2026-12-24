@@ -1,5 +1,5 @@
 /**
- * Tiny isometric drawing toolkit used by the Exomaze illustrations.
+ * Tiny isometric drawing toolkit used by the PennyX illustrations.
  *
  * World space: x runs toward the lower-right, y toward the lower-left, z is up.
  * Visible faces of any solid are therefore: top, "left" (+y side) and
@@ -150,7 +150,9 @@ export function Box({
           fill={fillOf(tt, "top")}
         />
       )}
-      {grid && <path d={grid} fill="none" strokeOpacity={0.4} strokeWidth={0.7} />}
+      {grid && (
+        <path d={grid} fill="none" strokeOpacity={0.4} strokeWidth={0.7} />
+      )}
       {children}
     </g>
   );
@@ -243,7 +245,9 @@ export function Prism({
 
   const topPts = verts.map(([vx, vy]) => P(vx, vy, z + h).join(",")).join(" ");
   const inner = verts
-    .map(([vx, vy]) => P(cx + (vx - cx) * hollow, cy + (vy - cy) * hollow, z + h).join(","))
+    .map(([vx, vy]) =>
+      P(cx + (vx - cx) * hollow, cy + (vy - cy) * hollow, z + h).join(","),
+    )
     .join(" ");
 
   return (
@@ -252,7 +256,13 @@ export function Prism({
       <polygon points={topPts} fill={fillOf(top ?? tone, "top")} />
       {hollow > 0 && <polygon points={inner} fill={fillOf("ink", "left")} />}
       {rings.map((rz) => (
-        <path key={rz} d={rim(z + rz)} fill="none" strokeOpacity={0.5} strokeWidth={0.8} />
+        <path
+          key={rz}
+          d={rim(z + rz)}
+          fill="none"
+          strokeOpacity={0.5}
+          strokeWidth={0.8}
+        />
       ))}
       {children}
     </g>
@@ -358,7 +368,9 @@ export function Face({
   const [px, py] = P(...at);
   const k = r2(K * 1000) / 1000;
   const m =
-    on === "left" ? `matrix(${k} 0.5 0 1 ${px} ${py})` : `matrix(${k} -0.5 0 1 ${px} ${py})`;
+    on === "left"
+      ? `matrix(${k} 0.5 0 1 ${px} ${py})`
+      : `matrix(${k} -0.5 0 1 ${px} ${py})`;
   return (
     <g transform={m} className={className}>
       {children}
@@ -404,7 +416,10 @@ export function Ticker({
       <g clipPath={`url(#${id})`}>
         <g
           className={animate ? "ic-scroll" : undefined}
-          style={{ ["--ic-dist" as string]: `${-tl}px`, animationDuration: `${dur}s` }}
+          style={{
+            ["--ic-dist" as string]: `${-tl}px`,
+            animationDuration: `${dur}s`,
+          }}
         >
           {[0, tl].map((dx) => (
             <text
@@ -563,9 +578,17 @@ export function Tree({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
     <g>
       <Box x={x - 6} y={y - 6} w={12} d={12} h={3} tone="paper" />
       <g transform={`translate(${px} ${py}) scale(${s})`} {...LINE}>
-        <path d="M0 0C-13-4-13-30 0-42 13-30 13-4 0 0Z" fill={fillOf("accent", "left")} />
+        <path
+          d="M0 0C-13-4-13-30 0-42 13-30 13-4 0 0Z"
+          fill={fillOf("accent", "left")}
+        />
         <path d="M0 0C13-4 13-30 0-42Z" fill={fillOf("accent", "right")} />
-        <path d="M0-3C-5-14-4-28 0-39" fill="none" strokeOpacity={0.35} strokeWidth={0.8} />
+        <path
+          d="M0-3C-5-14-4-28 0-39"
+          fill="none"
+          strokeOpacity={0.35}
+          strokeWidth={0.8}
+        />
       </g>
     </g>
   );
@@ -589,7 +612,11 @@ export function Palm({
     <g>
       <Box x={x - 5} y={y - 5} w={10} d={10} h={3} tone="paper" />
       <g transform={`translate(${px} ${py}) scale(${s})`} {...LINE}>
-        <path d={`M0 0Q${lean * 0.3} -28 ${lean} -60`} fill="none" strokeWidth={1.6} />
+        <path
+          d={`M0 0Q${lean * 0.3} -28 ${lean} -60`}
+          fill="none"
+          strokeWidth={1.6}
+        />
         <g transform={`translate(${lean} -60)`}>
           {FRONDS.flatMap((a, i) =>
             [1, -1].map((m) => (
@@ -597,7 +624,10 @@ export function Palm({
                 key={`${a}${m}`}
                 transform={`scale(${m} 1) rotate(${a * 0.55})`}
                 d="M0 0C5-12 20-14 31 2 22-3 10-3 0 0Z"
-                fill={fillOf("accent", (i + (m > 0 ? 0 : 1)) % 2 ? "left" : "top")}
+                fill={fillOf(
+                  "accent",
+                  (i + (m > 0 ? 0 : 1)) % 2 ? "left" : "top",
+                )}
                 strokeWidth={0.9}
               />
             )),
@@ -638,11 +668,23 @@ export function Car({
   const W = 11;
   const [bw, bd] = dir === "x" ? [L, W] : [W, L];
   const [cx, cy, cw, cd] =
-    dir === "x" ? [x + 5, y + 1.5, L - 11, W - 3] : [x + 1.5, y + 5, W - 3, L - 11];
+    dir === "x"
+      ? [x + 5, y + 1.5, L - 11, W - 3]
+      : [x + 1.5, y + 5, W - 3, L - 11];
   return (
     <g>
       <Box x={x} y={y} z={1} w={bw} d={bd} h={5} tone={tone} />
-      <Box x={cx} y={cy} z={6} w={cw} d={cd} h={4.5} top={tone} left="ink" right="ink" />
+      <Box
+        x={cx}
+        y={cy}
+        z={6}
+        w={cw}
+        d={cd}
+        h={4.5}
+        top={tone}
+        left="ink"
+        right="ink"
+      />
     </g>
   );
 }
@@ -669,7 +711,10 @@ export function Candle({
   const color = up ? "var(--ic-up)" : "var(--ic-down)";
   return (
     <g transform={`translate(${px} ${py})`}>
-      <g className={animate ? "ic-candle" : undefined} style={{ animationDelay: `${delay}s` }}>
+      <g
+        className={animate ? "ic-candle" : undefined}
+        style={{ animationDelay: `${delay}s` }}
+      >
         <path d={`M0 0V${-h - 6}`} stroke="var(--ic-line)" strokeWidth={1} />
         <rect
           x={-2.4}
@@ -703,9 +748,23 @@ export function Coin({
   return (
     <g transform={`translate(${cx} ${cy})`}>
       <g className={className}>
-        <circle r={r} fill={fillOf("accent", "left")} stroke="var(--ic-line)" strokeWidth={1} />
-        <path d={`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z`} fill={fillOf("accent", "right")} />
-        <circle r={r * 0.72} fill="none" stroke="#fff" strokeOpacity={0.55} strokeWidth={1} />
+        <circle
+          r={r}
+          fill={fillOf("accent", "left")}
+          stroke="var(--ic-line)"
+          strokeWidth={1}
+        />
+        <path
+          d={`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z`}
+          fill={fillOf("accent", "right")}
+        />
+        <circle
+          r={r * 0.72}
+          fill="none"
+          stroke="#fff"
+          strokeOpacity={0.55}
+          strokeWidth={1}
+        />
         <text
           y={r * 0.34}
           textAnchor="middle"

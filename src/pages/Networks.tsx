@@ -18,8 +18,8 @@ export default function NetworksPage() {
       <PageHero
         crumbs={[["Networks"]]}
         eyebrow="Networks"
-        title="The networks Exomaze supports."
-        lead={`USDT exists on several blockchain networks. Exomaze is built around three of them. ${NETWORK_AVAILABILITY}`}
+        title="The networks PennyX supports."
+        lead={`USDT exists on several blockchain networks. PennyX is built around three of them. ${NETWORK_AVAILABILITY}`}
       />
       <section ref={reveal} className="py-16 lg:py-24">
         <Container>

@@ -80,7 +80,7 @@ export function BuySellServices() {
               process.
             </>
           }
-          lead="Exomaze is being built around just two things: buying USDT with rupees, and selling USDT for rupees."
+          lead="PennyX is being built around just two things: buying USDT with rupees, and selling USDT for rupees."
         />
         <div className="mt-14 space-y-16 md:mt-20 md:space-y-24">
           <Row

@@ -6,7 +6,7 @@ import { FAQS, type Faq } from "@/content/faqs";
 import { useReveal } from "@/hooks/use-reveal";
 
 const GROUPS: Faq["group"][] = [
-  "About Exomaze",
+  "About PennyX",
   "USDT and networks",
   "Accounts and orders",
 ];
@@ -19,7 +19,7 @@ export default function FaqPage() {
         crumbs={[["FAQ"]]}
         eyebrow="FAQ"
         title="Frequently asked questions."
-        lead="Straight answers about Exomaze, USDT and how the platform will work."
+        lead="Straight answers about PennyX, USDT and how the platform will work."
       />
       <section ref={reveal} className="py-16 lg:py-24">
         <Container>

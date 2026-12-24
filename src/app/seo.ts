@@ -1,7 +1,7 @@
 import { SITE_URL } from "@/lib/config";
 import { COMPANY } from "@/content/company";
 import { GUIDES, readingMinutes } from "@/content/guides";
-import { LEGAL_DOCS } from "@/content/legal";
+import { LEGAL_DOCS, isDraft } from "@/content/legal";
 
 export type PageMeta = {
   path: string;
@@ -15,7 +15,7 @@ export type PageMeta = {
   jsonLd?: Record<string, unknown>[];
 };
 
-const BRAND = "Exomaze";
+const BRAND = "PennyX";
 const t = (title: string) => `${title} | ${BRAND}`;
 
 const ORGANIZATION = {
@@ -25,7 +25,7 @@ const ORGANIZATION = {
   name: COMPANY.legalName,
   alternateName: COMPANY.shortName,
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/exomaze-wordmark.png`,
+  logo: `${SITE_URL}/pennyx-wordmark.png`,
   brand: { "@type": "Brand", name: COMPANY.product },
   foundingDate: COMPANY.incorporatedIso,
   identifier: {
@@ -92,33 +92,33 @@ export const PAGES: PageMeta[] = [
   {
     ...page(
       "/",
-      "Exomaze — Buying and selling USDT in India",
-      "Exomaze is building a better way to buy and sell USDT in India. The platform is under construction and will be available soon. Learn how it will work and read our guides.",
+      "PennyX — Buying and selling USDT in India",
+      "PennyX is building a better way to buy and sell USDT in India. The platform is under construction and will be available soon. Learn how it will work and read our guides.",
     ),
     jsonLd: [ORGANIZATION, WEBSITE],
   },
   page(
     "/buy-usdt",
     t("Buy USDT with INR"),
-    "How buying USDT with Indian rupees will work on Exomaze, step by step. The platform is under construction and will be available soon.",
+    "How buying USDT with Indian rupees will work on PennyX, step by step. The platform is under construction and will be available soon.",
     "Buy USDT",
   ),
   page(
     "/sell-usdt",
     t("Sell USDT for INR"),
-    "How selling USDT for Indian rupees will work on Exomaze, from transfer to payout. The platform is under construction and will be available soon.",
+    "How selling USDT for Indian rupees will work on PennyX, from transfer to payout. The platform is under construction and will be available soon.",
     "Sell USDT",
   ),
   page(
     "/platform",
     t("The platform"),
-    "A preview of the Exomaze experience: your account, buying and selling screens and order tracking, on desktop and mobile.",
+    "A preview of the PennyX experience: your account, buying and selling screens and order tracking, on desktop and mobile.",
     "Platform",
   ),
   page(
     "/networks",
     t("USDT networks: TRC20, ERC20, BEP20"),
-    "The USDT networks on Exomaze: TRON (TRC20) is available first, Ethereum (ERC20) and BNB Chain (BEP20) are coming soon. Plus why the network must always match.",
+    "The USDT networks on PennyX: TRON (TRC20) is available first, Ethereum (ERC20) and BNB Chain (BEP20) are coming soon. Plus why the network must always match.",
     "Networks",
   ),
   page(
@@ -155,33 +155,34 @@ export const PAGES: PageMeta[] = [
   page(
     "/about",
     t("About Penny Black Labs"),
-    "Exomaze is a product of PENNYBLACK LABS PRIVATE LIMITED, a company registered in Ernakulam, Kerala. Here is what we are building and why.",
+    "PennyX is a product of PENNYBLACK LABS PRIVATE LIMITED, a company registered in Ernakulam, Kerala. Here is what we are building and why.",
     "About",
   ),
   page(
     "/security",
     t("Security"),
-    "How Exomaze is designed to protect accounts and orders, with a clear distinction between what is built, what is planned and what is not available.",
+    "How PennyX is designed to protect accounts and orders, with a clear distinction between what is built, what is planned and what is not available.",
     "Security",
   ),
   page(
     "/contact",
     t("Contact"),
-    "Send a general enquiry to the Exomaze team at Penny Black Labs.",
+    "Send a general enquiry to the PennyX team at Penny Black Labs.",
     "Contact",
   ),
   page(
     "/faq",
     t("Frequently asked questions"),
-    "Answers about Exomaze, its availability, USDT, the supported networks, KYC and order tracking.",
+    "Answers about PennyX, its availability, USDT, the supported networks, KYC and order tracking.",
     "FAQ",
   ),
   ...LEGAL_DOCS.map((d): PageMeta => ({
     path: `/legal/${d.slug}`,
-    title: t(`${d.title} (draft)`),
+    title: t(isDraft(d) ? `${d.title} (draft)` : d.title),
     description: d.description,
-    index: false,
-    sitemap: false,
+    // Drafts must not be indexed as though they were published policies.
+    index: !isDraft(d),
+    sitemap: !isDraft(d),
     ogType: "website",
   })),
 ];
@@ -224,7 +225,7 @@ export function headHtml(meta: PageMeta): string {
     `<meta name="description" content="${esc(meta.description)}" />`,
     `<meta name="robots" content="${meta.index ? "index, follow" : "noindex, follow"}" />`,
     meta.index ? `<link rel="canonical" href="${url}" />` : "",
-    `<meta property="og:site_name" content="Exomaze" />`,
+    `<meta property="og:site_name" content="PennyX" />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:type" content="${meta.ogType ?? "website"}" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
@@ -233,7 +234,7 @@ export function headHtml(meta: PageMeta): string {
     `<meta property="og:image" content="${OG_IMAGE}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Exomaze — your USDT journey, made simpler" />`,
+    `<meta property="og:image:alt" content="PennyX — your USDT journey, made simpler" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,

@@ -13,7 +13,7 @@ import {
 import { Logo } from "@/components/home/Logo";
 
 /**
- * Illustrative previews of the planned Exomaze customer application.
+ * Illustrative previews of the planned PennyX customer application.
  * They contain no amounts, rates, balances or counts: values are shown as neutral
  * placeholder bars. Every preview carries a visible "Illustrative preview" label.
  */
@@ -21,7 +21,7 @@ import { Logo } from "@/components/home/Logo";
 export function PreviewLabel({ className = "" }: { className?: string }) {
   return (
     <p className={`text-xs font-medium text-muted-foreground ${className}`}>
-      Illustrative preview of the Exomaze app. Not live data.
+      Illustrative preview of the PennyX app. Not live data.
     </p>
   );
 }
@@ -112,7 +112,7 @@ export function PhonePreview({
       <div className="overflow-hidden rounded-[1.75rem] bg-surface">
         <div className="flex items-center justify-between px-5 pb-2 pt-3 text-[0.625rem] font-semibold text-foreground/70">
           <span className="font-display font-bold tracking-[-0.04em]">
-            Exomaze
+            PennyX
           </span>
           <span className="h-1.5 w-10 rounded-full bg-foreground/15" />
         </div>

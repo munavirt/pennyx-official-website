@@ -40,7 +40,7 @@ export default function SecurityPage() {
         crumbs={[["Security"]]}
         eyebrow="Security"
         title="What is built, what is planned, and what is not."
-        lead="Exomaze has not launched, so nothing on this page is running in production yet. Each item says plainly where it stands, based on the platform's current code."
+        lead="PennyX has not launched, so nothing on this page is running in production yet. Each item says plainly where it stands, based on the platform's current code."
       />
       <div ref={reveal}>
         <section className="border-b border-border bg-surface py-10">

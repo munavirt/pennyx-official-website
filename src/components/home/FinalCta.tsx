@@ -12,7 +12,7 @@ import {
 import { useOffscreenPause } from "@/hooks/use-offscreen-pause";
 
 /**
- * Final CTA: the page rail ends here, turning into the panel; the Exomaze landmark is
+ * Final CTA: the page rail ends here, turning into the panel; the PennyX landmark is
  * the illustration where the route arrives.
  */
 export function FinalCta() {
@@ -60,7 +60,7 @@ export function FinalCta() {
         <div className="pp-cta-panel relative overflow-hidden rounded-[2.25rem] border border-primary/25 bg-accent-soft">
           <div className="grid items-center gap-4 lg:grid-cols-12">
             <div className="pp-cta-text px-7 pt-12 sm:px-12 lg:col-span-6 lg:py-20 lg:pl-16 lg:pr-0">
-              <p className="type-eyebrow text-primary-text">Exomaze</p>
+              <p className="type-eyebrow text-primary-text">PennyX</p>
               <h2
                 id="cta-title"
                 className="type-h2 mt-4 text-balance text-foreground"

@@ -23,23 +23,23 @@ const PRINCIPLES = [
   },
 ];
 
-/** Why Exomaze + Security: one statement, four numbered principles as an editorial list. */
+/** Why PennyX + Security: one statement, four numbered principles as an editorial list. */
 export function WhyPennyX() {
   const ref = useReveal();
   return (
-    <SectionShell id="why-exomaze" pad="quiet">
+    <SectionShell id="why-pennyx" pad="quiet">
       <div ref={ref} className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <SectionHeader
-              eyebrow="Why Exomaze"
+              eyebrow="Why PennyX"
               title={
                 <>
                   Designed for clarity,{" "}
                   <span className="type-accent">built with care</span>.
                 </>
               }
-              lead="Moving money should never feel like guesswork. These are the principles Exomaze is being built on."
+              lead="Moving money should never feel like guesswork. These are the principles PennyX is being built on."
             />
             <Link
               to="/security"

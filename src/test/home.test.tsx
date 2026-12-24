@@ -12,14 +12,24 @@ import { Route, Routes } from "react-router-dom";
 describe("Walkthrough", () => {
   it("changes the visible stage with tabs and Next/Back", () => {
     render(<Demo />);
-    expect(screen.getByRole("tab", { name: /amount/i })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: /amount/i })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
     fireEvent.click(screen.getByRole("tab", { name: /payment/i }));
-    expect(screen.getByRole("tabpanel")).toHaveTextContent(/payment instructions/i);
+    expect(screen.getByRole("tabpanel")).toHaveTextContent(
+      /payment instructions/i,
+    );
     fireEvent.click(screen.getByRole("button", { name: /next/i }));
-    expect(screen.getByRole("tabpanel")).toHaveTextContent(/follow your order/i);
+    expect(screen.getByRole("tabpanel")).toHaveTextContent(
+      /follow your order/i,
+    );
     expect(screen.queryByRole("button", { name: /next/i })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /back/i }));
-    expect(screen.getByRole("tab", { name: /payment/i })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: /payment/i })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 
   it("supports arrow-key navigation between tabs", () => {
@@ -35,10 +45,16 @@ describe("Walkthrough", () => {
 describe("Walkthrough: buy and sell", () => {
   it("switches between buy and sell flows with a radiogroup", () => {
     render(<Demo />);
-    expect(screen.getByRole("radio", { name: "Buy" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: "Buy" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
     expect(screen.getByRole("tab", { name: /payment/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: "Sell" }));
-    expect(screen.getByRole("radio", { name: "Sell" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: "Sell" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
     expect(screen.getByRole("tab", { name: /transfer/i })).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: /payment/i })).toBeNull();
   });
@@ -48,7 +64,9 @@ describe("Walkthrough: buy and sell", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Sell" }));
     fireEvent.click(screen.getByRole("tab", { name: /breakdown/i }));
     expect(document.body.textContent).not.toMatch(/\d+\.\d+\s*USDT|₹\s*\d/);
-    expect(screen.getAllByText(/shown before you confirm/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/shown before you confirm/i).length,
+    ).toBeGreaterThan(0);
     expect(screen.getByText(/illustrative/i)).toBeInTheDocument();
   });
 });
@@ -57,7 +75,7 @@ describe("FAQ accordion", () => {
   const items = faqsById(HOME_FAQ_IDS);
   it("opens one answer at a time and collapses on second click", () => {
     render(<FaqAccordion items={items} />);
-    const first = screen.getByRole("button", { name: /what is exomaze/i });
+    const first = screen.getByRole("button", { name: /what is pennyx/i });
     expect(first).toHaveAttribute("aria-expanded", "true");
     const second = screen.getByRole("button", { name: /available right now/i });
     fireEvent.click(second);
@@ -70,7 +88,9 @@ describe("FAQ accordion", () => {
   it("links each question to its answer region", () => {
     render(<FaqAccordion items={items} />);
     for (const button of screen.getAllByRole("button")) {
-      const region = document.getElementById(button.getAttribute("aria-controls")!);
+      const region = document.getElementById(
+        button.getAttribute("aria-controls")!,
+      );
       expect(region).not.toBeNull();
       expect(region).toHaveAttribute("aria-labelledby", button.id);
     }
@@ -85,7 +105,9 @@ describe("FAQ accordion", () => {
   it("never promises a launch date", () => {
     const text = FAQS.flatMap((f) => [f.question, ...f.answer]).join(" ");
     expect(text).toMatch(/not announced a launch date/i);
-    expect(text).not.toMatch(/\b20\d\d\b|january|february|march|april|june|july|august|september|october|november|december|24\/7/i);
+    expect(text).not.toMatch(
+      /\b20\d\d\b|january|february|march|april|june|july|august|september|october|november|december|24\/7/i,
+    );
   });
 });
 
@@ -106,7 +128,15 @@ describe("Learning resources", () => {
 
   it("computes reading time from the guide text", () => {
     for (const g of GUIDES) {
-      const words = [g.title, g.intro, ...g.sections.flatMap((s) => [s.heading, ...(s.paragraphs ?? []), ...(s.items ?? [])])]
+      const words = [
+        g.title,
+        g.intro,
+        ...g.sections.flatMap((s) => [
+          s.heading,
+          ...(s.paragraphs ?? []),
+          ...(s.items ?? []),
+        ]),
+      ]
         .join(" ")
         .split(/\s+/).length;
       expect(readingMinutes(g)).toBe(Math.max(1, Math.round(words / 200)));
@@ -121,6 +151,8 @@ describe("Learning resources", () => {
         </Routes>
       </MemoryRouter>,
     );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/understanding usdt transactions/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      /understanding usdt transactions/i,
+    );
   });
 });

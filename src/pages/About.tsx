@@ -17,7 +17,7 @@ export default function AboutPage() {
         eyebrow="About"
         title={
           <>
-            Exomaze, from{" "}
+            PennyX, from{" "}
             <span className="type-accent text-primary-text">
               Penny Black Labs
             </span>
@@ -47,9 +47,9 @@ export default function AboutPage() {
                     to undo.
                   </p>
                   <p data-reveal>
-                    Exomaze is being built to make that process easier to
-                    follow: one flow for buying, one for selling, each step
-                    explained, and a clear status for every order.
+                    PennyX is being built to make that process easier to follow:
+                    one flow for buying, one for selling, each step explained,
+                    and a clear status for every order.
                   </p>
                   <p data-reveal>
                     The platform is under construction and will be available
@@ -74,7 +74,7 @@ export default function AboutPage() {
                 <SectionHeader
                   eyebrow="Focus"
                   title="Only USDT. Deliberately."
-                  lead="Exomaze is not a general cryptocurrency exchange, a trading platform or an investment product. Keeping to one token lets us keep every screen simple."
+                  lead="PennyX is not a general cryptocurrency exchange, a trading platform or an investment product. Keeping to one token lets us keep every screen simple."
                 />
               </div>
               <ul className="space-y-0 divide-y divide-border border-y border-border lg:col-span-7">
@@ -110,7 +110,7 @@ export default function AboutPage() {
               <div className="lg:col-span-5">
                 <SectionHeader
                   eyebrow="Company information"
-                  title="The company behind Exomaze."
+                  title="The company behind PennyX."
                 />
                 <div className="mt-8">
                   <ButtonLink to="/contact" variant="secondary">

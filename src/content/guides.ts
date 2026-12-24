@@ -1,6 +1,6 @@
 /**
- * Learning guides. General education about USDT; they make no claims about Exomaze fees,
- * timings or policies, and nothing here describes a live Exomaze service.
+ * Learning guides. General education about USDT; they make no claims about PennyX fees,
+ * timings or policies, and nothing here describes a live PennyX service.
  */
 export type GuideArt = "usdt" | "transactions" | "mistakes";
 

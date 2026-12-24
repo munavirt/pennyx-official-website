@@ -33,7 +33,7 @@ export function Contact() {
             data-reveal
             className="type-lead mt-5 max-w-md text-pretty text-muted-foreground"
           >
-            Have a question about Exomaze or Penny Black Labs? We&rsquo;d be
+            Have a question about PennyX or Penny Black Labs? We&rsquo;d be
             happy to hear from you.
           </p>
           <div data-reveal className="mt-8">

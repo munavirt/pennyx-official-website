@@ -30,11 +30,11 @@ const COPY: Record<
     crumb: "Buy USDT",
     eyebrow: "Buy USDT",
     title: "Buy USDT with Indian rupees.",
-    lead: "Here is how buying USDT on Exomaze will work: choose an amount in INR, pay as instructed for your order, and receive USDT in your own wallet.",
+    lead: "Here is how buying USDT on PennyX will work: choose an amount in INR, pay as instructed for your order, and receive USDT in your own wallet.",
     steps: [
       [
         "Start an order",
-        "Enter the amount in rupees, choose a network and paste the wallet address where you want to receive USDT.",
+        "Enter the amount in rupees, see the conversion rate, choose a network and paste the wallet address where you want to receive USDT.",
       ],
       [
         "Review the details",
@@ -42,11 +42,11 @@ const COPY: Record<
       ],
       [
         "Pay as instructed",
-        "Payment instructions are shown for your order. After paying, you upload proof of the payment.",
+        "Your order gets a reference and its own payment instructions. Pay and upload proof before the three-hour payment deadline, or the order may expire.",
       ],
       [
         "Verification and delivery",
-        "The Exomaze team checks the payment, then the USDT is sent to your wallet. You can follow every step.",
+        "Uploading proof does not confirm a payment. The PennyX team checks it first, and the USDT is sent only once the payment is verified. You can follow every step.",
       ],
     ],
     previewTitle: "One screen to start, one to follow.",
@@ -64,7 +64,7 @@ const COPY: Record<
     crumb: "Sell USDT",
     eyebrow: "Sell USDT",
     title: "Sell USDT for Indian rupees.",
-    lead: "Here is how selling USDT on Exomaze will work: transfer USDT from your wallet and receive rupees in your own bank account.",
+    lead: "Here is how selling USDT on PennyX will work: transfer USDT from your wallet and receive rupees in your own bank account.",
     steps: [
       [
         "Start an order",
@@ -80,7 +80,7 @@ const COPY: Record<
       ],
       [
         "Verification and payout",
-        "The Exomaze team checks the incoming transfer, then the rupees are paid to your bank account.",
+        "The PennyX team checks the incoming transfer, then the rupees are paid to your bank account.",
       ],
     ],
     previewTitle: "Clear about where the money goes.",

@@ -17,7 +17,7 @@ import { useGsap, gsap, DESKTOP_MOTION } from "@/hooks/use-gsap";
 const STEP_HELP = [
   "Your order exists, with the amount, network and wallet or bank account you chose.",
   "You have paid or transferred as instructed and submitted the details.",
-  "The Exomaze team is checking the payment or the incoming USDT.",
+  "The PennyX team is checking the payment or the incoming USDT.",
   "The USDT or the rupee payout has been sent, and the order is closed.",
 ];
 
@@ -53,7 +53,7 @@ export default function PlatformPage() {
         title={
           <>
             A first look at the{" "}
-            <span className="type-accent text-primary-text">Exomaze app</span>.
+            <span className="type-accent text-primary-text">PennyX app</span>.
           </>
         }
         lead="Your account, the buying and selling screens and order tracking, as they are designed today. These screens may change as we finish building the app."

@@ -51,9 +51,11 @@
 }
 
 /*
- * Exomaze design system.
+ * PennyX design system.
  * Light is the primary theme: white-first, deep green ink, #2E9E6B brand green.
  * Dark is designed separately (deep green-black surfaces), not an inversion.
+ *
+ * Secondary: #58D778 (fills/buttons with dark --secondary-foreground text, 10:1+).
  *
  * Contrast rules (WCAG 2.2 AA):
  *  - --primary (#2E9E6B) is for fills, icons, rules and large display text only (3.4:1 on white).
@@ -81,6 +83,7 @@
   --color-primary-text: var(--primary-text);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -119,8 +122,9 @@
   --primary-text: #1D7A50;
   --primary-foreground: #FFFFFF;
   --route-track: #DCE5DF;
-  --secondary: #F4F7F5;
-  --secondary-foreground: #14251E;
+  --secondary: #58D778;
+  --secondary-hover: #45C766;
+  --secondary-foreground: #0B2614;
   --muted: #F4F7F5;
   --muted-foreground: #5B6B63;
   --accent: #2E9E6B;
@@ -180,8 +184,9 @@
   --primary-text: #62CF9C;
   --primary-foreground: #04130B;
   --route-track: #22332B;
-  --secondary: #172720;
-  --secondary-foreground: #E9F1EC;
+  --secondary: #58D778;
+  --secondary-hover: #6CE08A;
+  --secondary-foreground: #0B2614;
   --muted: #172720;
   --muted-foreground: #9AAEA3;
   --accent: #3DB57F;
@@ -571,22 +576,22 @@ html.hero-ready [data-hero-anim] {
 }
 
 /* Long-form reading (guides, legal) */
-.prose-exomaze {
+.prose-pennyx {
   color: var(--color-foreground);
   font-size: 1.0625rem;
   line-height: 1.75;
 }
 
-.prose-exomaze > * + *,
-.prose-exomaze section > * + * {
+.prose-pennyx > * + *,
+.prose-pennyx section > * + * {
   margin-top: 1.1em;
 }
 
-.prose-exomaze h2 + * {
+.prose-pennyx h2 + * {
   margin-top: 0.7em;
 }
 
-.prose-exomaze h2 {
+.prose-pennyx h2 {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
@@ -596,21 +601,75 @@ html.hero-ready [data-hero-anim] {
   scroll-margin-top: 6rem;
 }
 
-.prose-exomaze ul {
+.prose-pennyx section:first-child h2 {
+  margin-top: 0;
+}
+
+.prose-pennyx h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  margin-top: 1.8em;
+}
+
+.prose-pennyx h3 + * {
+  margin-top: 0.6em;
+}
+
+.prose-pennyx ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+
+.prose-pennyx ol > li::marker {
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+.prose-pennyx table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.prose-pennyx :is(th, td) {
+  border-block: 1px solid var(--color-border);
+  padding: 0.85em 1.25em 0.85em 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-pennyx thead th {
+  color: var(--color-muted-foreground);
+  font-weight: 500;
+}
+
+.prose-pennyx tbody th {
+  width: 42%;
+  font-weight: 600;
+}
+
+.prose-pennyx td {
+  color: var(--color-muted-foreground);
+}
+
+.prose-pennyx ul {
   list-style: none;
   padding: 0;
 }
 
-.prose-exomaze ul > li {
+.prose-pennyx ul > li {
   position: relative;
   padding-left: 1.5em;
 }
 
-.prose-exomaze ul > li + li {
+.prose-pennyx ul > li + li {
   margin-top: 0.6em;
 }
 
-.prose-exomaze ul > li::before {
+.prose-pennyx ul > li::before {
   content: "";
   position: absolute;
   left: 0.2em;
@@ -620,7 +679,7 @@ html.hero-ready [data-hero-anim] {
   background: var(--color-primary);
 }
 
-.prose-exomaze a {
+.prose-pennyx a {
   color: var(--color-primary-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;

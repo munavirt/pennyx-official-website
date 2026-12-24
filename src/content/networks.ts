@@ -11,10 +11,10 @@ export type Network = {
   id: NetworkId;
   name: string;
   standard: string;
-  /** Short, factual description of the network itself (not of Exomaze). */
+  /** Short, factual description of the network itself (not of PennyX). */
   summary: string;
   /**
-   * Network availability only. It does not mean the Exomaze platform is open: buying and
+   * Network availability only. It does not mean the PennyX platform is open: buying and
    * selling are not available until the platform launches.
    */
   status: NetworkStatus;

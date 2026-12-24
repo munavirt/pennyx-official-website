@@ -23,7 +23,7 @@ export default function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
           <div className="lg:col-span-5" data-reveal-group>
             <div data-reveal>
-              <ContactPill>Contact Exomaze</ContactPill>
+              <ContactPill>Contact PennyX</ContactPill>
             </div>
             <h1
               data-reveal
@@ -39,7 +39,7 @@ export default function ContactPage() {
               data-reveal
               className="type-lead mt-6 max-w-xl text-pretty text-muted-foreground"
             >
-              Have a question about Exomaze or Penny Black Labs? We&rsquo;d be
+              Have a question about PennyX or Penny Black Labs? We&rsquo;d be
               happy to hear from you. Call or email our team directly.
             </p>
 
@@ -51,7 +51,7 @@ export default function ContactPage() {
               data-reveal
               className="mt-10 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground"
             >
-              Exomaze has not launched, so there are no customer accounts or
+              PennyX has not launched, so there are no customer accounts or
               orders yet. Once the platform is available, help with an order
               will be handled inside your account.
             </p>

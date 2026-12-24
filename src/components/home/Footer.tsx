@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { COMPANY, PRODUCT_LINE, RELATIONSHIP } from "@/content/company";
 import { GUIDES } from "@/content/guides";
+import { LEGAL_DOCS } from "@/content/legal";
 import { Logo } from "./Logo";
 
 const GROUPS: { title: string; links: [string, string][] }[] = [
@@ -34,11 +35,10 @@ const GROUPS: { title: string; links: [string, string][] }[] = [
   },
   {
     title: "Legal",
-    links: [
-      ["Terms of Use", "/legal/terms"],
-      ["Privacy Policy", "/legal/privacy"],
-      ["Risk Disclosure", "/legal/risk-disclosure"],
-    ],
+    links: LEGAL_DOCS.map((d): [string, string] => [
+      d.navLabel,
+      `/legal/${d.slug}`,
+    ]),
   },
 ];
 
@@ -49,7 +49,7 @@ export function Footer() {
         <div className="max-w-sm">
           <Link
             to="/"
-            aria-label="Exomaze home"
+            aria-label="PennyX home"
             className="inline-block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             <Logo size="lg" />
@@ -68,7 +68,7 @@ export function Footer() {
                   <li key={to}>
                     <Link
                       to={to}
-                      className="inline-flex min-h-9 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      className="inline-flex min-h-9 items-center py-1 text-sm leading-snug text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       {label}
                     </Link>

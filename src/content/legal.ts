@@ -1,177 +1,131 @@
 /**
- * Legal document STRUCTURES ONLY.
+ * Legal documents: titles, versions and publication status. The text itself lives in
+ * legal-text.ts, which only the legal page loads (this file is in the main bundle).
  *
- * No approved legal text exists for Exomaze. Each section below describes what the section
- * is for; it is not policy. These pages are marked as drafts, excluded from the sitemap and
- * set to noindex until a qualified Indian legal professional has reviewed final wording.
+ * PUBLISHING A DOCUMENT. Every document is a draft while `effective` is null: it shows the
+ * draft warning, is noindex and stays out of the sitemap. After written legal/compliance
+ * approval, and once docs/LEGAL_REVIEW_CHECKLIST.md is clear for that document:
+ *  1. replace its `review` notes in legal-text.ts with the approved wording;
+ *  2. set `version`, `updated` and `effective` here.
+ * Keep superseded versions (git history plus the compliance archive); never overwrite the
+ * record of a version a customer accepted.
  */
+export type LegalSlug =
+  | "terms"
+  | "privacy"
+  | "risk-disclosure"
+  | "kyc-verification"
+  | "refunds-cancellations"
+  | "data-retention"
+  | "grievance-redressal"
+  | "security";
+
 export type LegalDoc = {
-  slug: "terms" | "privacy" | "risk-disclosure";
+  slug: LegalSlug;
   title: string;
+  /** Shorter label for the footer. */
+  navLabel: string;
+  /** Meta description. */
   description: string;
+  /** Introduction under the page title. */
   summary: string;
-  sections: { id: string; heading: string; covers: string }[];
+  version: string;
+  /** ISO date of the last change to the text. */
+  updated: string;
+  /** ISO date the approved policy takes effect; null while it is a draft. */
+  effective: string | null;
 };
+
+const DRAFT = {
+  version: "0.1 (draft)",
+  updated: "2026-12-23",
+  effective: null,
+} as const;
 
 export const LEGAL_DOCS: LegalDoc[] = [
   {
     slug: "terms",
     title: "Terms of Use",
+    navLabel: "Terms of Use",
     description:
-      "Draft structure of the Exomaze Terms of Use, awaiting legal review.",
+      "Draft PennyX Terms of Use: accounts, identity verification, Buy USDT orders, payments, networks and acceptable use.",
     summary:
-      "The terms that will govern use of this website and, after launch, the Exomaze platform.",
-    sections: [
-      {
-        id: "about",
-        heading: "About these terms",
-        covers: "Who the terms are between, and when they apply.",
-      },
-      {
-        id: "website",
-        heading: "Use of this website",
-        covers: "Permitted use of the informational website.",
-      },
-      {
-        id: "eligibility",
-        heading: "Eligibility",
-        covers: "Who will be able to use the Exomaze platform.",
-      },
-      {
-        id: "accounts",
-        heading: "Accounts",
-        covers: "Opening and looking after an account, once available.",
-      },
-      {
-        id: "services",
-        heading: "Services",
-        covers: "What the platform will provide, and its availability.",
-      },
-      {
-        id: "responsibilities",
-        heading: "Your responsibilities",
-        covers: "Accuracy of information, wallet addresses and networks.",
-      },
-      {
-        id: "liability",
-        heading: "Liability",
-        covers: "Limits of liability, as permitted by law.",
-      },
-      {
-        id: "changes",
-        heading: "Changes to these terms",
-        covers: "How changes will be communicated.",
-      },
-      {
-        id: "law",
-        heading: "Governing law",
-        covers: "The applicable law and jurisdiction.",
-      },
-      {
-        id: "contact",
-        heading: "Contact",
-        covers: "How to raise a question about these terms.",
-      },
-    ],
+      "The terms that apply when you access the PennyX website or use services made available through the PennyX platform.",
+    ...DRAFT,
   },
   {
     slug: "privacy",
     title: "Privacy Policy",
+    navLabel: "Privacy Policy",
     description:
-      "Draft structure of the Exomaze Privacy Policy, awaiting legal review.",
-    summary: "How personal data will be collected, used, stored and protected.",
-    sections: [
-      {
-        id: "who-we-are",
-        heading: "Who we are",
-        covers: "The company responsible for your data.",
-      },
-      {
-        id: "data-we-collect",
-        heading: "Data we collect",
-        covers:
-          "The categories of personal data collected, including through this website.",
-      },
-      {
-        id: "how-we-use",
-        heading: "How we use data",
-        covers: "The purposes for which data is used and the lawful grounds.",
-      },
-      {
-        id: "sharing",
-        heading: "Sharing",
-        covers: "Who data may be shared with, and why.",
-      },
-      {
-        id: "retention",
-        heading: "Retention",
-        covers: "How long data is kept.",
-      },
-      { id: "security", heading: "Security", covers: "How data is protected." },
-      {
-        id: "rights",
-        heading: "Your rights",
-        covers:
-          "Rights available to you under applicable Indian law, and how to use them.",
-      },
-      {
-        id: "cookies",
-        heading: "Cookies and local storage",
-        covers: "What this website stores on your device.",
-      },
-      {
-        id: "grievance",
-        heading: "Grievance officer",
-        covers: "Contact details for privacy complaints.",
-      },
-      {
-        id: "changes",
-        heading: "Changes to this policy",
-        covers: "How updates will be communicated.",
-      },
-    ],
+      "Draft PennyX Privacy Policy: the personal information we collect, why we use it, who we share it with and the choices you have.",
+    summary:
+      "How PennyX collects, uses, stores, shares and protects personal information when you use the Platform.",
+    ...DRAFT,
   },
   {
     slug: "risk-disclosure",
     title: "Risk Disclosure",
+    navLabel: "Risk Disclosure",
     description:
-      "Draft structure of the Exomaze Risk Disclosure, awaiting legal review.",
+      "Draft PennyX Risk Disclosure: stablecoin, blockchain network, address, price, payment, regulatory and tax risks.",
     summary:
-      "The risks of digital assets such as USDT that users should understand.",
-    sections: [
-      {
-        id: "general",
-        heading: "General risk",
-        covers: "The nature of digital-asset risk.",
-      },
-      {
-        id: "stablecoins",
-        heading: "Stablecoin risk",
-        covers: "Why USDT may not always hold its intended value.",
-      },
-      {
-        id: "irreversible",
-        heading: "Irreversible transfers",
-        covers: "Wrong addresses, wrong networks and lost funds.",
-      },
-      {
-        id: "regulatory",
-        heading: "Regulatory and tax",
-        covers: "Changing rules for digital assets in India.",
-      },
-      {
-        id: "technology",
-        heading: "Technology and security",
-        covers: "Network outages, wallet compromise and scams.",
-      },
-      {
-        id: "no-advice",
-        heading: "No investment advice",
-        covers: "Exomaze does not provide financial or investment advice.",
-      },
-    ],
+      "Important risks to understand before using services involving USDT and blockchain networks.",
+    ...DRAFT,
+  },
+  {
+    slug: "kyc-verification",
+    title: "KYC & Identity Verification Policy",
+    navLabel: "KYC & Verification Policy",
+    description:
+      "Draft PennyX KYC policy: how the separate Aadhaar OTP and PAN checks work, manual date-of-birth review and what each status means.",
+    summary:
+      "Why PennyX verifies customer identity and how the Aadhaar and PAN verification steps work.",
+    ...DRAFT,
+  },
+  {
+    slug: "refunds-cancellations",
+    title: "Refund & Cancellation Policy",
+    navLabel: "Refund & Cancellation Policy",
+    description:
+      "Draft PennyX policy on Buy USDT order expiry, cancellation, payments that cannot be matched and refund requests.",
+    summary:
+      "How PennyX handles order expiry, cancellation, payment mismatches and refund requests.",
+    ...DRAFT,
+  },
+  {
+    slug: "data-retention",
+    title: "Data Retention & Deletion Policy",
+    navLabel: "Data Retention Policy",
+    description:
+      "Draft PennyX policy on the categories of information we keep, how retention is decided and how deletion requests are handled.",
+    summary:
+      "How PennyX determines how long different categories of information are kept and how deletion requests are handled.",
+    ...DRAFT,
+  },
+  {
+    slug: "grievance-redressal",
+    title: "Grievance Redressal",
+    navLabel: "Grievance Redressal",
+    description:
+      "How to raise a complaint about your PennyX account, identity verification, payment, order or privacy. Draft under review.",
+    summary:
+      "How to raise a complaint about your PennyX account, KYC verification or transaction.",
+    ...DRAFT,
+  },
+  {
+    slug: "security",
+    title: "Security Overview",
+    navLabel: "Security",
+    description:
+      "A high-level overview of how PennyX approaches account, identity and transaction security. Draft under review.",
+    summary:
+      "A high-level overview of how PennyX approaches account and information security.",
+    ...DRAFT,
   },
 ];
+
+export const isDraft = (doc: LegalDoc) => doc.effective === null;
 
 export const findLegalDoc = (slug: string | undefined) =>
   LEGAL_DOCS.find((d) => d.slug === slug);

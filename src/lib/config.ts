@@ -1,5 +1,5 @@
 /**
- * Central configuration for the Exomaze public website.
+ * Central configuration for the PennyX public website.
  *
  * Every external destination is opt-in through an environment variable. When a value is
  * missing the feature is hidden or shown as unavailable — there are no placeholder URLs.

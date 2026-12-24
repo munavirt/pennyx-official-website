@@ -1,8 +1,9 @@
 /**
  * Security statements for /security.
  *
- * Evidence: a read-only review of the Exomaze backend source (Django, November 2026).
- * Nothing has been verified in a production environment, because Exomaze has not launched.
+ * Evidence: a read-only review of the PennyX backend source (Django, November 2026;
+ * verification items rechecked December 2026).
+ * Nothing has been verified in a production environment, because PennyX has not launched.
  * So no item may use the "verified" status until the project owner confirms it.
  */
 export type SecurityStatus =
@@ -17,9 +18,9 @@ export const STATUS_LABEL: Record<SecurityStatus, string> = {
 };
 
 export const STATUS_HELP: Record<SecurityStatus, string> = {
-  verified: "Running in production and confirmed by the Exomaze team.",
+  verified: "Running in production and confirmed by the PennyX team.",
   "in-code":
-    "Present in the platform's code. It will be confirmed when Exomaze launches.",
+    "Present in the platform's code. It will be confirmed when PennyX launches.",
   partial: "Some of the work exists; the rest is still being built.",
   planned: "Part of the plan for launch, but not available yet.",
   unavailable: "Not offered at the moment.",
@@ -42,7 +43,7 @@ export const SECURITY_GROUPS: SecurityGroup[] = [
   {
     id: "sign-in",
     title: "Signing in",
-    intro: "How access to an Exomaze account is designed to be protected.",
+    intro: "How access to a PennyX account is designed to be protected.",
     items: [
       {
         title: "Token-based sign-in",
@@ -83,8 +84,8 @@ export const SECURITY_GROUPS: SecurityGroup[] = [
       },
       {
         title: "Password reset by one-time code",
-        body: "Resetting a password will require a one-time code sent to the account's email address.",
-        status: "planned",
+        body: "Resetting a password requires a one-time code sent to the account's email address.",
+        status: "in-code",
       },
     ],
   },
@@ -96,13 +97,13 @@ export const SECURITY_GROUPS: SecurityGroup[] = [
     items: [
       {
         title: "Email verification",
-        body: "New accounts will confirm their email address with a one-time code.",
-        status: "planned",
+        body: "New accounts confirm their email address with a one-time code.",
+        status: "in-code",
       },
       {
         title: "Identity verification (KYC)",
-        body: "Customers will verify their identity before placing orders.",
-        status: "planned",
+        body: "Customers verify Aadhaar with an OTP, and PAN as a separate check, before placing orders. Verified identity details are stored in encrypted form.",
+        status: "in-code",
       },
     ],
   },
@@ -113,7 +114,7 @@ export const SECURITY_GROUPS: SecurityGroup[] = [
     items: [
       {
         title: "Payment receipts reviewed before USDT is sent",
-        body: "For a purchase, the customer uploads proof of payment, and the Exomaze team reviews it before the order moves forward.",
+        body: "For a purchase, the customer uploads proof of payment, and the PennyX team reviews it before the order moves forward.",
         status: "in-code",
       },
       {
@@ -144,7 +145,7 @@ export const NOT_CLAIMED = [
 
 export const USER_TIPS = [
   "Use a unique password that you do not use anywhere else.",
-  "Never share a one-time code, your password, or a wallet recovery phrase with anyone, including someone who says they work for Exomaze.",
+  "Never share a one-time code, your password, or a wallet recovery phrase with anyone, including someone who says they work for PennyX.",
   "Type the website address yourself instead of following links in unexpected messages.",
   "Check the network and the wallet address before every transfer.",
 ];

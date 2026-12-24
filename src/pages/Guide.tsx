@@ -88,7 +88,7 @@ function GuideArticle({ slug }: { slug: string | undefined }) {
                 </ol>
               </div>
             </nav>
-            <div className="prose-exomaze max-w-[68ch] lg:col-span-8">
+            <div className="prose-pennyx max-w-[68ch] lg:col-span-8">
               {guide.sections.map((s) => (
                 <section
                   key={s.id}
@@ -115,7 +115,7 @@ function GuideArticle({ slug }: { slug: string | undefined }) {
                 className="!mt-12 rounded-2xl bg-surface p-5 text-sm leading-relaxed text-muted-foreground"
               >
                 This guide is general information, not financial, legal or tax
-                advice. Exomaze is not live yet; for the networks it supports,
+                advice. PennyX is not live yet; for the networks it supports,
                 see <Link to="/networks">supported networks</Link>.
               </p>
             </div>

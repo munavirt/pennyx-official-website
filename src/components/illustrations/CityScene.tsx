@@ -1,5 +1,5 @@
 /**
- * Exomaze hero illustration — an original isometric "city of payments":
+ * PennyX hero illustration — an original isometric "city of payments":
  * a skyline tower with a live ticker, an exchange hall, a treasury, a
  * billboard, a coin fountain, traffic and data packets travelling the ring
  * road. Every colour is a theme token; all example text is illustrative.
@@ -28,7 +28,7 @@ import {
 const RING =
   "M140 70H380A70 70 0 0 1 450 140V380A70 70 0 0 1 380 450H140A70 70 0 0 1 70 380V140A70 70 0 0 1 140 70Z";
 
-const TICKER = "USDT  ·  TRC-20  ·  ERC-20  ·  BEP-20  ·  EXOMAZE  ·  ";
+const TICKER = "USDT  ·  TRC-20  ·  ERC-20  ·  BEP-20  ·  PENNYX  ·  ";
 
 function Car2({
   motion,
@@ -99,7 +99,7 @@ export function CityScene({
       viewBox={viewBox}
       fill="none"
       role="img"
-      aria-label="Isometric illustration of an Exomaze city: a ticker tower, an exchange hall, a treasury, a billboard and a coin fountain connected by roads"
+      aria-label="Isometric illustration of a PennyX city: a ticker tower, an exchange hall, a treasury, a billboard and a coin fountain connected by roads"
       className="h-auto w-full"
     >
       <defs>
@@ -123,8 +123,26 @@ export function CityScene({
         <Plot x={96} y={96} w={328} d={328} r={46} tone="plot" thick={6} />
 
         {/* pocket park, plaza, planter */}
-        <Plot x={108} y={108} w={92} d={108} r={10} tone="plot" top="accent" thick={3} />
-        <Plot x={190} y={368} w={64} d={44} r={6} tone="plot" top="accent" thick={3} />
+        <Plot
+          x={108}
+          y={108}
+          w={92}
+          d={108}
+          r={10}
+          tone="plot"
+          top="accent"
+          thick={3}
+        />
+        <Plot
+          x={190}
+          y={368}
+          w={64}
+          d={44}
+          r={6}
+          tone="plot"
+          top="accent"
+          thick={3}
+        />
         <Ground>
           <circle
             cx={FX}
@@ -165,10 +183,25 @@ export function CityScene({
             [0, 6, 12].map((d) => (
               <g key={d}>
                 <circle r={9} fill={`url(#${idPrefix}-glow)`}>
-                  <animateMotion path={RING} dur="18s" begin={`${-d}s`} repeatCount="indefinite" />
+                  <animateMotion
+                    path={RING}
+                    dur="18s"
+                    begin={`${-d}s`}
+                    repeatCount="indefinite"
+                  />
                 </circle>
-                <circle r={3} fill="var(--ic-accent-right)" stroke="#fff" strokeWidth={1}>
-                  <animateMotion path={RING} dur="18s" begin={`${-d}s`} repeatCount="indefinite" />
+                <circle
+                  r={3}
+                  fill="var(--ic-accent-right)"
+                  stroke="#fff"
+                  strokeWidth={1}
+                >
+                  <animateMotion
+                    path={RING}
+                    dur="18s"
+                    begin={`${-d}s`}
+                    repeatCount="indefinite"
+                  />
                 </circle>
               </g>
             ))}
@@ -178,8 +211,25 @@ export function CityScene({
       {/* ---------------- back traffic + far palms ---------------- */}
       <Palm x={-8} y={200} s={0.95} lean={-5} />
       <Palm x={20} y={340} lean={-7} />
-      <Car2 motion={motion} x={160} y={63} dir="x" dist={160} dur={9} delay={2} tone="accent" />
-      <Car2 motion={motion} x={63} y={150} dir="y" dist={170} dur={11} delay={5} />
+      <Car2
+        motion={motion}
+        x={160}
+        y={63}
+        dir="x"
+        dist={160}
+        dur={9}
+        delay={2}
+        tone="accent"
+      />
+      <Car2
+        motion={motion}
+        x={63}
+        y={150}
+        dir="y"
+        dist={170}
+        dur={11}
+        delay={5}
+      />
       <Palm x={505} y={200} s={0.9} lean={6} />
 
       {/* ---------------- pocket park ---------------- */}
@@ -193,7 +243,16 @@ export function CityScene({
 
       {/* ---------------- ticker tower ---------------- */}
       <g className="ic-b">
-        <Box x={110} y={230} w={80} d={100} h={64} tone="paper" gl={[4, 3]} gr={[5, 3]} />
+        <Box
+          x={110}
+          y={230}
+          w={80}
+          d={100}
+          h={64}
+          tone="paper"
+          gl={[4, 3]}
+          gr={[5, 3]}
+        />
         {/* accent edge panels */}
         <Face on="left" at={[110, 330, 64]}>
           <rect
@@ -340,7 +399,16 @@ export function CityScene({
 
       {/* ---------------- exchange hall ---------------- */}
       <g className="ic-b">
-        <Box x={205} y={240} w={95} d={110} h={40} tone="paper" gl={[6, 2]} gr={[6, 2]} />
+        <Box
+          x={205}
+          y={240}
+          w={95}
+          d={110}
+          h={40}
+          tone="paper"
+          gl={[6, 2]}
+          gr={[6, 2]}
+        />
         {/* arched windows on the +y wall */}
         <Face on="left" at={[205, 350, 40]}>
           {Array.from({ length: 6 }, (_, i) => (
@@ -364,7 +432,16 @@ export function CityScene({
           <Box key={yy} x={322} y={yy} z={4} w={5} d={5} h={36} tone="paper" />
         ))}
         <Box x={300} y={244} z={40} w={31} d={106} h={5} tone="paper" />
-        <Gable x0={205} x1={331} y0={240} y1={352} z={45} rh={26} tone="accent" end="paper" />
+        <Gable
+          x0={205}
+          x1={331}
+          y0={240}
+          y1={352}
+          z={45}
+          rh={26}
+          tone="accent"
+          end="paper"
+        />
         <Face on="right" at={[331, 352, 71]}>
           <circle
             cx={56}
@@ -445,7 +522,14 @@ export function CityScene({
               />
             )}
           </path>
-          <rect x={5} y={50} width={36} height={12} rx={2} fill={fillOf("ink", "right")} />
+          <rect
+            x={5}
+            y={50}
+            width={36}
+            height={12}
+            rx={2}
+            fill={fillOf("ink", "right")}
+          />
           <text
             x={23}
             y={59}
@@ -464,7 +548,13 @@ export function CityScene({
         <Box x={388} y={204} w={5} d={3} h={62} tone="paper" />
         <Box x={362} y={202} z={62} w={60} d={4} h={34} tone="ink" />
         <Face on="left" at={[362, 206, 96]}>
-          <rect x={3} y={3} width={54} height={28} fill={fillOf("accent", "left")} />
+          <rect
+            x={3}
+            y={3}
+            width={54}
+            height={28}
+            fill={fillOf("accent", "left")}
+          />
           <g className="ic-swap-a">
             <text
               x={30}
@@ -475,7 +565,7 @@ export function CityScene({
               fontFamily="Space Grotesk, sans-serif"
               fill="#fff"
             >
-              Exomaze
+              PennyX
             </text>
             <text
               x={30}
@@ -535,13 +625,28 @@ export function CityScene({
       {/* ---------------- fountain ---------------- */}
       <g className="ic-b">
         <Prism cx={FX} cy={FY} r={24} h={8} n={24} tone="paper" top="accent" />
-        <Prism cx={FX} cy={FY} z={8} r={16} h={1.5} n={20} tone="soft" top="soft" />
+        <Prism
+          cx={FX}
+          cy={FY}
+          z={8}
+          r={16}
+          h={1.5}
+          n={20}
+          tone="soft"
+          top="soft"
+        />
         <Prism cx={FX} cy={FY} z={8} r={6} h={14} n={12} tone="paper" />
         <path
           d={`M${fcx - 22} ${P(FX, FY, 8)[1]}L${fcx - 7} ${fcy + 10}H${fcx + 7}L${fcx + 22} ${P(FX, FY, 8)[1]}Z`}
           fill={`url(#${idPrefix}-beam)`}
         />
-        <Coin cx={fcx} cy={fcy} r={17} label="₮" className={motion ? "ic-bob" : undefined} />
+        <Coin
+          cx={fcx}
+          cy={fcy}
+          r={17}
+          label="₮"
+          className={motion ? "ic-bob" : undefined}
+        />
       </g>
 
       {/* ---------------- kiosks + trees ---------------- */}
@@ -556,8 +661,25 @@ export function CityScene({
       </g>
 
       {/* ---------------- front traffic ---------------- */}
-      <Car2 motion={motion} x={160} y={437.5} dir="x" dist={170} dur={10} delay={1} tone="accent" />
-      <Car2 motion={motion} x={437.5} y={170} dir="y" dist={170} dur={12} delay={4} />
+      <Car2
+        motion={motion}
+        x={160}
+        y={437.5}
+        dir="x"
+        dist={170}
+        dur={10}
+        delay={1}
+        tone="accent"
+      />
+      <Car2
+        motion={motion}
+        x={437.5}
+        y={170}
+        dir="y"
+        dist={170}
+        dur={12}
+        delay={4}
+      />
       <Palm x={520} y={330} s={0.95} lean={6} />
       <Palm x={250} y={505} s={0.95} lean={-6} />
 

@@ -7,6 +7,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/exomaze-wordmark.png",
+      "destination": "/pennyx-wordmark.png",
+      "permanent": true
+    },
+    {
       "source": "/learn/usdt-explained",
       "destination": "/learn/what-is-usdt",
       "permanent": true

@@ -81,7 +81,7 @@ export function Nav() {
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:h-[4.5rem]">
         <Link
           to="/"
-          aria-label="Exomaze home"
+          aria-label="PennyX home"
           className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           <Logo tone="brand" />

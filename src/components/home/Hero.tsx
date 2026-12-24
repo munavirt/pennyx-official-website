@@ -264,7 +264,7 @@ export function Hero() {
             className="pp-hero-sub type-lead text-pretty text-muted-foreground"
             data-hero-anim
           >
-            Discover Exomaze, a platform we are building to make buying and
+            Discover PennyX, a platform we are building to make buying and
             selling USDT in India easier to understand, with every step of an
             order laid out in front of you.
           </p>

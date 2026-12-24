@@ -11,7 +11,7 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     "h-12 rounded-full bg-primary-strong px-6 text-primary-foreground hover:bg-primary-strong-hover",
   secondary:
-    "h-12 rounded-full border border-input bg-background px-6 text-foreground hover:border-foreground/40",
+    "h-12 rounded-full bg-secondary px-6 text-secondary-foreground hover:bg-secondary-hover",
   text: "min-h-11 px-0.5 text-foreground underline decoration-primary decoration-[1.5px] underline-offset-[6px] hover:text-primary-text active:scale-100",
   inverse: "h-12 rounded-full bg-ink-foreground px-6 text-ink hover:bg-white",
 };

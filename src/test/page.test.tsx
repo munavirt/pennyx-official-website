@@ -13,6 +13,8 @@ import { NAV_LINKS } from "@/components/home/Nav";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { SECURITY_GROUPS } from "@/content/security";
 import { LAUNCH } from "@/content/launch";
+import { LEGAL_DOCS } from "@/content/legal";
+import { LEGAL_TEXT } from "@/content/legal-text";
 
 // jsdom has no layout, IntersectionObserver or ResizeObserver; stub what the page touches.
 class NoopObserver {
@@ -45,7 +47,7 @@ async function page(path: string) {
 
 // Figures that would imply live prices, balances, statistics or service levels.
 const FAKE_FIGURES =
-  /₹\s?\d|\b\d[\d,.]*\s?USDT\b|\b\d+(\.\d+)?\s?%|24\s?\/\s?7|\d+\+?\s?(users|customers|orders)/i;
+  /₹\s?\d|\b\d[\d,]*(\.\d+)?\s?USDT\b|\b\d+(\.\d+)?\s?%|24\s?\/\s?7|\d+\+?\s?(users|customers|orders)/i;
 
 describe("Routes", () => {
   it.each(PAGES.map((p) => p.path))(
@@ -92,7 +94,7 @@ describe("Homepage", () => {
       "services",
       "how-it-works",
       "platform",
-      "why-exomaze",
+      "why-pennyx",
       "networks",
       "learn",
       "faq",
@@ -106,7 +108,7 @@ describe("Homepage", () => {
     const hero = main.querySelector("#top")!;
     expect(
       within(hero as HTMLElement).getByRole("img", {
-        name: /isometric illustration of an exomaze city/i,
+        name: /isometric illustration of a pennyx city/i,
       }),
     ).toBeInTheDocument();
     expect(hero.textContent).toMatch(/your usdt journey/i);
@@ -179,7 +181,7 @@ describe("Product accuracy", () => {
     const kyc = SECURITY_GROUPS.flatMap((g) => g.items).find((i) =>
       /kyc/i.test(i.title),
     )!;
-    expect(kyc.status).toBe("planned");
+    expect(kyc.status).toBe("in-code");
   });
 });
 
@@ -208,6 +210,68 @@ describe("Navigation", () => {
   });
 });
 
+describe("Legal documents", () => {
+  const paths = LEGAL_DOCS.map((d) => `/legal/${d.slug}`);
+
+  it("lists every legal page in the footer, in order", async () => {
+    const { container } = await page("/");
+    const column = container.querySelector("footer nav[aria-label='Legal']")!;
+    expect(
+      [...column.querySelectorAll("a")].map((a) => a.getAttribute("href")),
+    ).toEqual(paths);
+  });
+
+  it.each(LEGAL_DOCS)(
+    "$slug shows its details, contents and draft status",
+    async (doc) => {
+      const { container, h1, main } = await page(`/legal/${doc.slug}`);
+      expect(h1).toHaveTextContent(doc.title);
+      expect(main.textContent).toContain(doc.version);
+      expect(main.textContent).toMatch(/last updated/i);
+      expect(main.textContent).toMatch(/effective from/i);
+      const note = main.querySelector("[role='note']");
+      if (doc.effective === null)
+        expect(note).toHaveTextContent(/not a published policy/i);
+      else expect(note).toBeNull();
+      const toc = [
+        ...container.querySelectorAll("nav[aria-label='Contents'] a"),
+      ].map((a) => a.getAttribute("href")!.slice(1));
+      const ids = LEGAL_TEXT[doc.slug].map((s) => s.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(new Set(toc)).toEqual(new Set(ids));
+      for (const id of ids)
+        expect(container.querySelectorAll(`#${id}`)).toHaveLength(1);
+      // Never leak drafting markers, and never claim an approval.
+      expect(main.textContent).not.toMatch(
+        /\[confirm|\[verify|required\]|to be completed|finpay|\*\*|\]\(/i,
+      );
+      expect(main.textContent).not.toMatch(
+        /(rbi|fiu-ind|government)[- ](approved|registered|authorised)/i,
+      );
+    },
+  );
+
+  it("only links to pages and sections that exist", async () => {
+    const known = new Set(PAGES.map((p) => p.path));
+    for (const path of paths) {
+      const { main, unmount } = await page(path);
+      for (const a of main.querySelectorAll("a[href^='/']")) {
+        const [to, hash] = a.getAttribute("href")!.split("#");
+        expect(known.has(to!), to).toBe(true);
+        const target = LEGAL_DOCS.find((d) => `/legal/${d.slug}` === to);
+        if (hash && target)
+          expect(LEGAL_TEXT[target.slug].map((s) => s.id)).toContain(hash);
+      }
+      unmount();
+    }
+  });
+
+  it("cannot be in effect with open review points", () => {
+    for (const d of LEGAL_DOCS.filter((x) => x.effective !== null))
+      expect(JSON.stringify(LEGAL_TEXT[d.slug])).not.toContain('"review"');
+  });
+});
+
 describe("SEO metadata", () => {
   it("gives every page a unique title and description", () => {
     expect(new Set(PAGES.map((p) => p.title)).size).toBe(PAGES.length);
@@ -217,9 +281,10 @@ describe("SEO metadata", () => {
   });
 
   it("keeps drafts and the 404 out of the index", () => {
-    for (const p of PAGES.filter((x) => x.path.startsWith("/legal/"))) {
-      expect(p.index).toBe(false);
-      expect(p.sitemap).toBe(false);
+    for (const d of LEGAL_DOCS) {
+      const p = getMeta(`/legal/${d.slug}`);
+      expect(p.index).toBe(d.effective !== null);
+      expect(p.sitemap).toBe(d.effective !== null);
     }
     expect(getMeta("/missing")).toBe(NOT_FOUND_META);
     expect(NOT_FOUND_META.index).toBe(false);
@@ -285,7 +350,7 @@ describe("Contact form", () => {
       target: { value: "asha@example.com" },
     });
     fireEvent.change(screen.getByLabelText(/^message$/i), {
-      target: { value: "When will Exomaze launch in Kerala?" },
+      target: { value: "When will PennyX launch in Kerala?" },
     });
     fireEvent.click(screen.getByRole("button", { name: /send message/i }));
   };
@@ -303,7 +368,7 @@ describe("Contact form", () => {
     expect(JSON.parse(String(init!.body))).toEqual({
       name: "Asha Menon",
       email: "asha@example.com",
-      message: "When will Exomaze launch in Kerala?",
+      message: "When will PennyX launch in Kerala?",
     });
   });
 
@@ -343,7 +408,7 @@ describe("Contact details", () => {
   );
 });
 
-describe("Exomaze brand", () => {
+describe("PennyX brand", () => {
   it.each(PAGES.map((p) => p.path))(
     "%s shows no old brand name",
     async (path) => {
@@ -357,19 +422,17 @@ describe("Exomaze brand", () => {
             `${e.getAttribute("aria-label")} ${e.getAttribute("alt")} ${e.getAttribute("title")}`,
         )
         .join(" ");
-      expect(`${text} ${labels}`).not.toMatch(/penny\s?x|penny\s?pay/i);
-      expect(text).toMatch(/Exomaze/);
+      expect(`${text} ${labels}`).not.toMatch(/exomaze|penny\s?pay/i);
+      expect(text).toMatch(/PennyX/);
     },
   );
 
   it("uses a text-only wordmark in the navigation and footer", async () => {
     const { container } = await page("/");
-    const homeLinks = container.querySelectorAll(
-      "a[aria-label='Exomaze home']",
-    );
+    const homeLinks = container.querySelectorAll("a[aria-label='PennyX home']");
     expect(homeLinks).toHaveLength(2);
     for (const a of homeLinks) {
-      expect(a.textContent).toBe("Exomaze");
+      expect(a.textContent).toBe("PennyX");
       expect(a.querySelector("svg, img")).toBeNull();
     }
   });
@@ -378,6 +441,6 @@ describe("Exomaze brand", () => {
     const meta = PAGES.find((p) => p.path === "/")!;
     const org = meta.jsonLd!.find((j) => j["@type"] === "Organization")!;
     expect(org["name"]).toBe("PENNYBLACK LABS PRIVATE LIMITED");
-    expect(org["brand"]).toEqual({ "@type": "Brand", name: "Exomaze" });
+    expect(org["brand"]).toEqual({ "@type": "Brand", name: "PennyX" });
   });
 });

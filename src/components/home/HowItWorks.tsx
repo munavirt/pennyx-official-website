@@ -24,7 +24,7 @@ export const HOW_STEPS: {
   },
   {
     title: "Complete verification",
-    body: "Confirm your identity once, before your first order.",
+    body: "Verify your Aadhaar with an OTP, and your PAN separately, before your first order.",
     art: VerifyVignette,
   },
   {
@@ -92,8 +92,8 @@ export function HowItWorks() {
             data-reveal-item
             className="text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground md:col-span-4"
           >
-            This is how the Exomaze experience is designed. Details may change
-            as we finish building the platform.
+            This is how the PennyX experience is designed. Details may change as
+            we finish building the platform.
           </p>
         </div>
 

@@ -1,5 +1,5 @@
 /**
- * Exomaze brand scenes, drawn with the same isometric toolkit (iso.tsx) and colour tokens as
+ * PennyX brand scenes, drawn with the same isometric toolkit (iso.tsx) and colour tokens as
  * the hero CityScene, so every illustration on the site belongs to one world.
  * No figures, rates or balances appear in any scene.
  */
@@ -292,13 +292,13 @@ export function VerifyVignette() {
   );
 }
 
-/** Final CTA: a stepped Exomaze landmark at the meeting point of two roads. */
+/** Final CTA: a stepped PennyX landmark at the meeting point of two roads. */
 export function LandmarkScene() {
   const motion = useMotionOk();
   const [cx, cy] = P(110, 90, 150);
   return (
     <Scene
-      label="Illustration of a stepped Exomaze landmark where two roads meet"
+      label="Illustration of a stepped PennyX landmark where two roads meet"
       viewBox="-216 -82 450 330"
     >
       <Plot x={-20} y={-20} w={260} d={240} r={24} tone="plot" thick={7} />

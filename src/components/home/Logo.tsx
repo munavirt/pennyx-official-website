@@ -1,8 +1,8 @@
 /**
- * Exomaze wordmark — the complete logo. Text only: no symbol, icon or container.
+ * PennyX wordmark — the complete logo. Text only: no symbol, icon or container.
  *
  * Typography: Space Grotesk 700 (the site's display face), tight tracking (-0.04em) so the
- * seven letters read as one shape at small sizes. By default it is near-black on light
+ * six letters read as one shape at small sizes. By default it is near-black on light
  * surfaces and near-white on dark ones. The "brand" tone (navbar) uses the accent text green
  * (#1D7A50 light / #62CF9C dark, both AA); never the fill green #2E9E6B, which is 3.4:1 on
  * white and too light for a small wordmark.
@@ -33,7 +33,7 @@ export function Logo({
             : "text-foreground"
       } ${className}`}
     >
-      Exomaze
+      PennyX
     </span>
   );
 }
